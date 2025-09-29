@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Engagement Invitation</title>
+
+<!-- Open Graph Meta Tags -->
+<meta property="og:title" content="Engagement Invitation for Ali & Omnia">
+<meta property="og:description" content="Join us for the engagement party!">
+<meta property="og:image" content="https://i.imgur.com/ali-omnia.png">
+<meta property="og:type" content="website">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous"></script>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: #f3f4f6;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .invitation-card {
+    background: white;
+    border-radius: 1.5rem;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+                0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+    max-width: 40rem;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  @media (min-width: 768px) {
+    .invitation-card {
+      flex-direction: row-reverse;
+    }
+  }
+  .image-container {
+    background-color: #f7f3ef;
+    flex-shrink: 0;
+  }
+  img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+</style>
+</head>
+<body>
+
+<div class="invitation-card" id="invitation-card">
+  <!-- Right Side (Image) -->
+  <div class="image-container w-full md:w-1/2 flex items-center justify-center p-4 md:p-6">
+    <img src="ali-omnia.png" alt="ali-omnia" class="max-h-[80vh] md:max-h-full">
+  </div>
+
+  <!-- Left Side (Content) -->
+  <div class="content w-full md:w-1/2 p-6 md:p-10 text-center flex flex-col justify-center">
+    <h1 class="text-3xl font-bold text-gray-800 mb-4">Finally... The Moment Has Come!</h1>
+    <p class="text-gray-600 mb-2">
+      We are honored to invite you to our engagement party at <strong>Solitaire Hall</strong>.
+    </p>
+    <div class="text-2xl italic text-gray-700 my-2" style="font-family: 'Times New Roman', serif;">Ali & Omnia</div>
+    <p class="text-gray-600 mb-4">
+      Your presence with us on <strong>Friday, October 03, 2025</strong>, will complete our joy and create unforgettable memories.
+    </p>
+
+    <a href="https://maps.app.goo.gl/qJEbQawUjGMV29K58" 
+       class="bg-blue-600 text-white px-6 py-3 rounded-full font-semibold shadow-lg hover:bg-blue-700 transition mb-6 inline-block"
+       target="_blank">
+      📍 View Location on Map
+    </a>
+
+    <hr class="my-6 border-gray-300">
+
+    <!-- Message from the Heart -->
+    <h2 class="text-xl font-bold text-gray-700 mb-2">✨ A Message from the Heart ✨</h2>
+    <p class="text-sm text-gray-500 mb-4">Write a message, and a live preview will appear below.</p>
+    <textarea id="message-input" rows="5" 
+              class="p-3 border border-gray-300 rounded-md resize-none w-full mb-2 text-left" 
+              placeholder="Write your heartfelt message here..."></textarea>
+    
+    <div id="preview-box" class="mt-2 mb-4 p-4 bg-gray-100 rounded-lg text-left text-gray-700" 
+         style="min-height: 4rem; direction: ltr;"></div>
+    
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-4">
+        <button onclick="takeScreenshot(event)" 
+                class="bg-purple-600 text-white px-6 py-3 rounded-full font-bold shadow-lg hover:bg-purple-700 transition flex items-center justify-center gap-2 w-full sm:w-auto">
+            Screenshot & Share
+        </button>
+        <button onclick="sendMessage()" 
+                class="bg-green-600 text-white px-6 py-3 rounded-full font-bold shadow-lg hover:bg-green-700 transition flex items-center justify-center gap-2 w-full sm:w-auto">
+            Send Directly to Groom
+        </button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const groomWhatsappNumber = "201097597752"; 
+
+// Live Preview
+const messageInput = document.getElementById("message-input");
+const previewBox = document.getElementById("preview-box");
+messageInput.addEventListener("input", function() {
+  previewBox.textContent = this.value;
+});
+
+// Send on WhatsApp
+function sendMessage() {
+  const message = messageInput.value.trim();
+  if (!message) {
+    alert("Please write a message first.");
+    return;
+  }
+  const whatsappUrl = `https://wa.me/${groomWhatsappNumber}?text=${encodeURIComponent(message)}`;
+  window.open(whatsappUrl, "_blank");
+}
+
+// Screenshot
+async function takeScreenshot(event) {
+  const elementToCapture = document.getElementById("invitation-card");
+  const button = event.currentTarget;
+  const originalButtonContent = button.innerHTML;
+  button.innerHTML = 'Preparing...';
+  button.disabled = true;
+
+  try {
+    const canvas = await html2canvas(elementToCapture, {
+        backgroundColor: '#f3f4f6',
+        scale: 2
+    });
+    
+    canvas.toBlob(async (blob) => {
+      if (!blob) {
+          alert('An error occurred while creating the image.');
+          button.innerHTML = originalButtonContent;
+          button.disabled = false;
+          return;
+      }
+      
+      const file = new File([blob], 'invitation-ali-omnia.png', { type: 'image/png' });
+      const shareData = {
+        files: [file],
+        title: 'Engagement Invitation for Ali & Omnia',
+        text: 'Invitation to attend the engagement party of Ali & Omnia',
+      };
+
+      if (navigator.share && navigator.canShare && navigator.canShare(shareData)) {
+        try { await navigator.share(shareData); } 
+        catch (err) { console.error("Share failed:", err.message); }
+      } else {
+        const link = document.createElement('a');
+        link.download = 'invitation-ali-omnia.png';
+        link.href = URL.createObjectURL(blob);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(link.href);
+      }
+    }, 'image/png');
+
+  } catch (error) {
+      console.error('Screenshot failed:', error);
+      alert('We were unable to take the screenshot. Please try again.');
+  } finally {
+      button.innerHTML = originalButtonContent;
+      button.disabled = false;
+  }
+}
+
+window.sendMessage = sendMessage;
+window.takeScreenshot = takeScreenshot;
+</script>
+
+</body>
+</html>
